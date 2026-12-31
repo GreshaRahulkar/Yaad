@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Yaad.
 
 Personal AI memory vault inspired by Yaad — save **notes, screenshots/photos, PDFs, voice notes, videos & links**, group people across photos automatically, and ask questions in English, Hindi, or Hinglish using **Gemini API** + **BM25 search**.
@@ -33,3 +34,7 @@ Open **http://localhost:8000** in your browser — you will be redirected to `/a
 - **Gemini indexing**: Automatically extracts OCR text from photos, transcribes voice notes, and generates summaries/tags. Falls back gracefully to local BM25 if Gemini is offline or unavailable.
 - **People grouping**: Click **Scan photos** to detect and group faces into circular avatars. Click an avatar to filter photos; double-click the label (`Untitled`) to rename a person.
 - **Ask Yaad**: Ask in English, Hindi, or Hinglish and optionally attach a photo with `+`. Every answer includes clickable source memory chips.
+=======
+# Yaad
+This is self-made project
+>>>>>>> 8dce0a39e68697a38484a122c6860211d0101d57
