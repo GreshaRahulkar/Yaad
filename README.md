@@ -1,8 +1,7 @@
 
 
-<div align="center">
 
-# 🧠 Yaad — Your Personal AI Memory Vault
+## Yaad — Your Personal AI Memory Vault
 Yaad is an AI-powered digital memory assistant developed to simplify the process of storing and retrieving personal information.
 
 The project combines backend development, REST API integration, database management, AI/LLM integration, document processing and information retrieval to create a practical personal knowledge management system.
@@ -33,36 +32,6 @@ Save notes, screenshots, PDFs, voice notes, videos and links in one place — th
   <img src="assets/screenshots/yaad-dashboard.webp" alt="Yaad Dashboard" width="95%">
 </p>
 
----
-
-## 🚀 Key Features
-
-- **Multi-format Memory Storage:** Save text notes, images, screenshots, PDFs, voice notes, videos and web links.
-- **AI-Powered Processing:** Uses Google Gemini API to process saved information and generate contextual responses.
-- **Natural Language Interaction:** Ask questions in English, Hindi or Hinglish.
-- **OCR Integration:** Extract text from images and screenshots for easier searching.
-- **PDF Processing:** Extract and retrieve information from uploaded PDF documents.
-- **Voice Note Support:** Process voice notes and make their content searchable.
-- **Hybrid Search:** Combines BM25 keyword search and semantic retrieval to improve search relevance.
-- **AI Chat Assistant:** Retrieves relevant memories and generates contextual answers using Gemini.
-- **Source References:** Displays relevant saved memories alongside AI-generated answers.
-- **Automatic Face Grouping:** Groups people across saved photos to make memories easier to organise.
-- **Category-Based Filtering:** Browse memories by Photos, Videos, Links, Notes, PDFs and Voice.
-- **User Authentication:** Provides account-based access and separate memory storage for users.
-- **Dark / Light Mode:** Provides a comfortable and interactive user interface.
-
----
-
-## 🧭 System Architecture & Workflow
-
-Yaad follows two primary workflows:
-
-1. **Saving Memories:** Users upload or enter information, which is processed and stored in their personal memory vault.
-2. **Retrieving Memories:** Users ask questions, relevant memories are retrieved using hybrid search, and Gemini generates contextual answers.
-
-### Flowchart
-
-```mermaid
 flowchart TD
 
     A([User]) --> B[Yaad Web Interface]
@@ -165,7 +134,7 @@ The final response is displayed in the chat interface along with relevant saved 
 
 ## 🗂️ Project Structure
 
-```text
+
 yaad/
 │
 ├── main.py
@@ -196,6 +165,5 @@ yaad/
 │       └── yaad-dashboard.webp
 │
 └── README.md
-```
 
 
