@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yaad. — Personal Memory Vault</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand-group">
+        <h1 class="brand-logo">Yaad<span class="dot">.</span></h1>
+        <span class="brand-tagline">Save notes, screenshots, PDFs, voice notes &amp; links — then just ask.</span>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" id="themeToggleBtn" class="pill-btn" title="Switch light or dark theme">
+          <span id="themeIcon">☀</span>
+          <span id="themeLabel">Light</span>
+        </button>
+
+        <div id="statusPill" class="pill-btn" title="Gemini API status">
+          <span id="statusDot" class="status-dot"></span>
+          <span id="statusText">Gemini ready · 0 saved</span>
+        </div>
+
+        <div id="userPill" class="pill-btn user-pill" title="Signed-in account">
+          <span id="userAvatar" class="user-avatar-sm">Y</span>
+          <span id="userName">Account</span>
+        </div>
+
+        <button type="button" id="logoutBtn" class="pill-btn logout-btn" title="Sign out">Sign out</button>
+      </div>
+    </header>
+
+    <!-- Main Two-Column Grid -->
+    <main class="workspace-grid">
+      <!-- Left Column -->
+      <div class="left-column">
+        <!-- Save Something Card -->
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">Save something to Yaad</h2>
+            <span class="card-meta">Text, links, images, PDFs, voice</span>
+          </div>
+
+          <div id="captureDropzone" class="capture-box">
+            <textarea
+              id="memoryTextInput"
+              placeholder="Paste a quick note or link here — or drag &amp; drop a screenshot, PDF, or voice note..."
+            ></textarea>
+
+            <div id="stagedFilesList" class="staged-files-list hidden"></div>
+
+            <div class="capture-footer">
+              <span class="capture-hint">Ctrl+Enter to save · Indexed with Gemini</span>
+              <div class="capture-actions">
+                <input type="file" id="memoryFileInput" class="hidden" multiple />
+                <button type="button" id="chooseFileBtn" class="btn-outline">Choose files</button>
+                <button type="button" id="saveMemoryBtn" class="btn-primary">Save</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Recent Memories Card -->
+        <section class="card memories-card">
+          <div class="card-header">
+            <h2 class="card-title">Recent memories</h2>
+            <span id="totalSavedMeta" class="card-meta">0 saved</span>
+          </div>
+
+          <div class="tabs-row" id="categoryTabs">
+            <button type="button" class="tab-pill active" data-category="all">All sections</button>
+            <button type="button" class="tab-pill" data-category="photo">Photos</button>
+            <button type="button" class="tab-pill" data-category="video">Videos</button>
+            <button type="button" class="tab-pill" data-category="link">Links</button>
+            <button type="button" class="tab-pill" data-category="note">Notes</button>
+            <button type="button" class="tab-pill" data-category="pdf">PDFs</button>
+            <button type="button" class="tab-pill" data-category="voice">Voice</button>
+          </div>
+
+          <div id="memoriesContainer" class="memories-scroll">
+            <div class="empty-state">Loading your memories...</div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Column: Ask Yaad -->
+      <section class="card ask-card">
+        <div class="card-header">
+          <h2 class="card-title">Ask Yaad</h2>
+          <div class="ask-header-actions">
+            <span class="card-meta" id="askEngineMeta">Gemini + BM25 search</span>
+            <button type="button" id="clearChatBtn" class="mini-pill-btn hidden">Clear</button>
+          </div>
+        </div>
+
+        <div id="askBody" class="ask-body">
+          <div class="ask-empty" id="askEmptyState">
+            <h3>What are you trying to remember?</h3>
+            <p>
+              Ask in your own words (English, Hindi, or Hinglish).<br />
+              Yaad finds the closest items and tells you exactly where the answer came from.
+            </p>
+            <div class="suggestion-list">
+              <button type="button" class="suggestion-chip" data-q="what was the dentist mummy told me about?">
+                what was the dentist mummy told me about?
+              </button>
+              <button type="button" class="suggestion-chip" data-q="when is the next exam from the timetable?">
+                when is the next exam from the timetable?
+              </button>
+              <button type="button" class="suggestion-chip" data-q="what coding tip did I save recently?">
+                what coding tip did I save recently?
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="askAttachmentBar" class="ask-attachment-bar hidden">
+          <div class="staged-file">
+            <span id="askAttachmentName"></span>
+            <button type="button" id="clearAskPhotoBtn" title="Remove photo">×</button>
+          </div>
+        </div>
+
+        <form id="askForm" class="ask-composer">
+          <input type="file" id="askPhotoInput" accept="image/*" class="hidden" />
+          <button type="button" id="askAttachBtn" class="attach-btn" title="Attach a photo">+</button>
+          <input
+            type="text"
+            id="askQuestionInput"
+            placeholder="Ask Yaad... or tap + to attach a photo"
+            autocomplete="off"
+          />
+          <button type="submit" id="askSubmitBtn" class="ask-submit-btn">Ask</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- Memory Detail Modal -->
+  <div id="memoryModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="section-title-group">
+          <span id="modalBadge" class="badge badge-note">NOTE</span>
+          <span id="modalMeta" class="card-meta"></span>
+        </div>
+        <button type="button" id="closeModalBtn" class="modal-close" aria-label="Close">×</button>
+      </div>
+
+      <div id="modalMedia" class="modal-media hidden"></div>
+
+      <div class="form-field">
+        <label for="modalTitleInput">Title</label>
+        <input id="modalTitleInput" type="text" />
+      </div>
+
+      <div id="modalLinkWrap" class="form-field hidden">
+        <label>Source Link</label>
+        <a id="modalLink" href="#" target="_blank" rel="noopener noreferrer"></a>
+      </div>
+
+      <div class="form-field">
+        <label for="modalContentInput">Notes / Extracted text</label>
+        <textarea id="modalContentInput" rows="5"></textarea>
+      </div>
+
+      <div class="form-field">
+        <label for="modalTagsInput">Tags (comma separated)</label>
+        <input id="modalTagsInput" type="text" placeholder="dentist, mummy, health" />
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" id="deleteMemoryBtn" class="btn-danger">Delete</button>
+        <div class="capture-actions">
+          <button type="button" id="cancelModalBtn" class="btn-outline">Close</button>
+          <button type="button" id="saveModalBtn" class="btn-primary">Save changes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

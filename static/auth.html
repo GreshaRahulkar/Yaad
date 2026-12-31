@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yaad. — Sign in</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="auth-page">
+    <header class="auth-topbar">
+      <div class="brand-group">
+        <span class="brand-logo">Yaad<span class="dot">.</span></span>
+        <span class="brand-tagline">Your private AI memory vault</span>
+      </div>
+      <button type="button" id="themeToggleBtn" class="pill-btn" aria-label="Toggle theme">
+        <span id="themeIcon">☀</span>
+        <span id="themeLabel">Light</span>
+      </button>
+    </header>
+
+    <main class="auth-center">
+      <section class="auth-hero">
+        <h1>Remember everything.<br />Just <span>ask Yaad.</span></h1>
+        <p>
+          Save notes, screenshots, PDFs, voice notes, videos &amp; links in one calm, private space — then ask in English, Hindi, or Hinglish powered by Gemini &amp; BM25 search.
+        </p>
+        <div class="auth-features">
+          <div class="auth-feature">
+            <span class="auth-feature-dot"></span>
+            <span><strong>Gemini-powered indexing</strong> extracts OCR text, summaries, and tags from photos, PDFs, links, and voice notes.</span>
+          </div>
+          <div class="auth-feature">
+            <span class="auth-feature-dot"></span>
+            <span><strong>Automatic face grouping</strong> clusters people across your photos so you can label and filter memories fast.</span>
+          </div>
+          <div class="auth-feature">
+            <span class="auth-feature-dot"></span>
+            <span><strong>Private per-account vault</strong> with secure session cookies and isolated uploads for every user.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="auth-card">
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab active" data-mode="login" id="tabLogin">Sign in</button>
+          <button type="button" class="auth-tab" data-mode="register" id="tabRegister">Create account</button>
+        </div>
+
+        <div id="authError" class="auth-error" role="alert"></div>
+
+        <form id="authForm" class="auth-form" novalidate>
+          <div class="form-field hidden" id="nameFieldWrap">
+            <label for="nameInput">Full name</label>
+            <input id="nameInput" type="text" placeholder="e.g. Aarav Sharma" autocomplete="name" />
+          </div>
+
+          <div class="form-field">
+            <label for="emailInput">Email address</label>
+            <input id="emailInput" type="email" placeholder="you@example.com" autocomplete="email" required />
+          </div>
+
+          <div class="form-field">
+            <label for="passwordInput">Password</label>
+            <div class="password-wrap">
+              <input id="passwordInput" type="password" placeholder="At least 6 characters" autocomplete="current-password" required />
+              <button type="button" class="pw-toggle" id="pwToggleBtn">Show</button>
+            </div>
+          </div>
+
+          <div class="form-field hidden" id="confirmWrap">
+            <label for="confirmInput">Confirm password</label>
+            <input id="confirmInput" type="password" placeholder="Re-enter password" autocomplete="new-password" />
+          </div>
+
+          <button type="submit" id="authSubmitBtn" class="btn-primary auth-submit">Sign in to Yaad</button>
+        </form>
+
+        <p class="auth-footnote" id="authFootnote">
+          Powered by Gemini API · Local SQLite vault
+        </p>
+      </section>
+    </main>
+
+    <footer></footer>
+  </div>
+
+  <script src="/static/auth.js"></script>
+</body>
+</html>
