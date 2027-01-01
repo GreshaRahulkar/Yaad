@@ -22,13 +22,15 @@ Save notes, screenshots, PDFs, voice notes, videos and links in one place — th
 
 
 <img width="1500" height="800" alt="Screenshot 2026-12-31 164834" src="https://github.com/user-attachments/assets/ced23331-b906-4e99-838d-288d81c77695" />
-img width="1500" height="800" alt="Screenshot 2026-12-31 164800" src="https://github.com/user-attachments/assets/b6829c24-13b5-445b-bb2f-13a870989c74" />
+<img width="1500" height="800" alt="Screenshot 2026-12-31 164800" src="https://github.com/user-attachments/assets/b6829c24-13b5-445b-bb2f-13a870989c74" />
 
 
 
 
 
 ### How It Works
+<img width="1536" height="1024" alt="Yaad Memory and Question Flowchart" src="https://github.com/user-attachments/assets/dc33bfae-bd88-489a-8dc2-006604a7e489" />
+
 
 **Step 1 — Memory Collection**
 
