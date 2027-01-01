@@ -22,10 +22,29 @@ Save notes, screenshots, PDFs, voice notes, videos and links in one place — th
 
 
 <img width="1500" height="800" alt="Screenshot 2026-12-31 164834" src="https://github.com/user-attachments/assets/ced23331-b906-4e99-838d-288d81c77695" />
-<img width="1500" height="800" alt="Screenshot 2026-12-31 164800" src="https://github.com/user-attachments/assets/b6829c24-13b5-445b-bb2f-13a870989c74" />
+<img width="1851" height="892" alt="Screenshot 2026-12-30 220237" src="https://github.com/user-attachments/assets/699c4bbf-6af8-40d2-930c-174d5250d389" />
 
 
 
+
+
+## 🛠️ Technology Stack
+
+| Job | Tool | Why This One |
+|---|---|---|
+| Server Language | **Python 3.11+** | Best for AI and data processing |
+| Server Framework | **FastAPI + Uvicorn** | Simple, fast, serves both the API and web page, and provides a test page for every endpoint |
+| Web Page | **Plain HTML, CSS and JavaScript** | No framework, no build step; easy to understand and maintain |
+| Storage | **JSON File** (Python's built-in `json`) | Nothing to install; allows easy access to stored memories |
+| Similarity Maths | **NumPy** | Compares embeddings quickly and efficiently |
+| AI Model (Answers) | **Google Gemini API** | Generates contextual, AI-powered answers using retrieved memories |
+| Embeddings | **Gemini Embedding API** | Converts text into numerical vectors for semantic search |
+| Text from Images | **Tesseract OCR (`pytesseract`)** | Free, open-source, supports English and Hindi |
+| Text from PDFs | **PyPDF** | Simple Python-based PDF text extraction |
+| Voice to Text | **Faster-Whisper** | Free, open-source, runs on CPU and handles Hindi |
+| Text from Web Pages | **Trafilatura** | Extracts the main article content from web pages |
+| Keyword Search | **rank-bm25** | A lightweight library for keyword-based search and ranking |
+| Testing | **pytest** | Python testing framework for validating application functionality |
 
 
 ### How It Works
