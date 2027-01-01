@@ -1,7 +1,7 @@
 
 
 
-## Yaad — Your Personal AI Memory Vault
+## 🧠  Yaad — Your Personal AI Memory Vault
 Yaad is an AI-powered digital memory assistant developed to simplify the process of storing and retrieving personal information.
 
 The project combines backend development, REST API integration, database management, AI/LLM integration, document processing and information retrieval to create a practical personal knowledge management system.
@@ -47,7 +47,12 @@ Save notes, screenshots, PDFs, voice notes, videos and links in one place — th
 | Testing | **pytest** | Python testing framework for validating application functionality |
 
 
-### How It Works
+🔐 Privacy and Security Notes
+- Keep .env, API keys, local database files, uploaded personal files and private evaluation data out of version control.
+- Use the application's account isolation and authentication features; do not share accounts for private memories.
+- Since Yaad uses the Gemini API, content sent for Gemini processing is transmitted to Google's service.
+
+### 🧭How It Works
 <img width="1536" height="1024" alt="Yaad Memory and Question Flowchart" src="https://github.com/user-attachments/assets/dc33bfae-bd88-489a-8dc2-006604a7e489" />
 
 
@@ -79,7 +84,65 @@ Step 7 — Source Display
 
 The final response is displayed in the chat interface along with relevant saved memory references.
 
----
+
+## ⚙️ Installation & Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone <your-repository-url>
+cd yaad
+```
+
+### 2. Create and Activate a Virtual Environment
+
+**Windows (PowerShell):**
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+```
+
+**macOS / Linux:**
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+### 3. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Configure Environment Variables
+
+Create a `.env` file in the root directory of the project.
+
+```env
+GEMINI_API_KEY=your_gemini_api_key
+```
+
+Get your Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey).
+
+### 5. Run the Application
+
+Start the FastAPI server:
+
+```bash
+uvicorn main:app --reload
+```
+
+### 6. Open the Application
+
+Open your browser and visit:
+
+```text
+http://127.0.0.1:8000
+```
+
+The Yaad application should now be running locally!
 
 
 
